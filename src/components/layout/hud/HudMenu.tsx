@@ -81,7 +81,7 @@ export function HudMenu({
           exit={{ opacity: 0, scale: 0.96, y: 8 }}
           transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
           style={{ transformOrigin: 'bottom right', backgroundColor: 'var(--hud-bg-elevated)', borderColor: 'var(--hud-border)' }}
-          className="fixed bottom-20 sm:bottom-24 right-4 sm:right-8 z-50 w-[min(380px,calc(100vw-2rem))] max-h-[75vh] flex flex-col rounded-none border overflow-hidden"
+          className="fixed bottom-20 sm:bottom-24 right-4 sm:right-8 z-50 w-[min(380px,calc(100vw-2rem))] max-h-[85vh] flex flex-col rounded-none border overflow-hidden"
         >
           {/* Header */}
           <div className="flex items-center justify-between border-b px-5 py-3" style={{ borderBottomColor: 'var(--hud-border)' }}>
