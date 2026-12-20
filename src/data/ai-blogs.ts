@@ -32,6 +32,20 @@ export interface AIBlog {
 
 export const aiBlogs: AIBlog[] = [
   {
+    _id: "ai-blog-pulse",
+    title: "Who gets the last ticket in Pulse?",
+    slug: { current: "pulse-last-ticket" },
+    excerpt: "Two buyers, one seat, and a recommendation service that can go offline. How Pulse handles concurrent bookings and keeps event search available.",
+    category: "engineering",
+    tags: ["PostgreSQL", "Prisma", "Embeddings", "FastAPI"],
+    author: "Aman Soni",
+    readingTime: 2,
+    featured: true,
+    publishedAt: "2026-12-20T12:00:00Z",
+    _isHardcoded: true,
+    _isStaticPage: true,
+  },
+  {
     _id: "ai-blog-docvision",
     title: "Building a Document Extraction Agent with Visual Grounding",
     slug: { current: "doc-extraction-agent-visual-grounding" },

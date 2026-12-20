@@ -252,6 +252,7 @@ re-survey the whole tree.
 
 | Path | What it does |
 |------|-------------|
+| `src/app/blogs/pulse-last-ticket/page.tsx` | Pulse case study with measured synthetic ranking latency and last-ticket concurrency results. Uses the shared article layout and ai-blogs metadata. |
 | `src/app/page.tsx` | Home — renders Header, HeroSection, AboutSection, Skills, Experience, Projects, Testimonials, Contact, Footer directly. No wrapper `<section>` anywhere — each section owns its own `<section id="...">`. Confirmed clean 2026-08-19. |
 | `src/app/layout.tsx` | Root layout — fonts, metadata (uses `SITE_URL`), `<StructuredData>` (Person JSON-LD), `Providers` (react-query + nuqs + ThemeProvider), `AICopilot`, `MobileBottomNav` |
 | `src/app/sitemap.ts` | Merges 3 sources: static app routes, static AI blog slugs (`data/ai-blogs.ts`), live Sanity blog slugs. All three needed — the AI blogs aren't in Sanity, dropping them was a real regression caught and fixed 2026-08-19. |
@@ -269,7 +270,7 @@ re-survey the whole tree.
 | `src/app/playground/page.tsx` | Interactive playground — has its own local status-visualization hex colors (`#10b981` etc.), single-file/local, not a theme-system violation |
 | `src/app/terminal/page.tsx` | Terminal UI — `sanityData` state merges `useProfile()` (context) with its own `projects/experiences/skills` fetch |
 | `src/app/components/` | `/components` showcase page + `[slug]` detail page — separate from `src/components/` (the actual React component folder); this is a portfolio content type (reusable code snippets shown off), sourced from `componentsQuery`/`componentBySlugQuery` |
-| `src/app/blogs/` | `page.tsx` (listing), `[slug]/page.tsx` (Sanity-driven posts), plus 3 static bundled posts under their own slug folders (`doc-extraction-agent-visual-grounding/`, etc.) sourced from `data/ai-blogs.ts`, `_components/BlogArticleLayout.tsx` shared layout |
+| `src/app/blogs/` | `page.tsx` (listing), `[slug]/page.tsx` (Sanity-driven posts), plus 4 static bundled posts under their own slug folders (`doc-extraction-agent-visual-grounding/`, etc.) sourced from `data/ai-blogs.ts`, `_components/BlogArticleLayout.tsx` shared layout |
 | `src/app/api/report-bug/route.ts` | 33-line webhook proxy to `N8N_BUG_WEBHOOK_URL` — intentionally not a `src/features/` slice, too small to earn it (checked 2026-08-19) |
 | `src/middleware.ts` | Gates `/dashboard*` + `/api/dashboard*` behind the session cookie; uses `Route.Dashboard` enum |
 | `src/contexts/ThemeContext.tsx` | Theme state + CSS variable injection on `:root` — the only remaining Context (ProfileContext deleted 2026-08-19, react-query replaced it entirely) |
