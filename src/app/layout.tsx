@@ -26,34 +26,15 @@ import { SITE_URL } from "@/config/site";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
+const portfolioTitle = "Aman Soni | Backend & AI Application Engineer";
+const portfolioDescription =
+  "Explore Aman Soni’s Python and TypeScript projects in document review, LLM evaluation and event recommendations, with code, case studies and test results.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: "Aman Soni | AI Engineer & Full-Stack Architect — Next Level Portfolio",
-    template: "%s | Aman Soni Portfolio",
-  },
-  description:
-    "Aman Soni — Senior AI Engineer & Full-Stack Architect with 4+ years of experience building agentic AI systems, RAG pipelines, document intelligence agents, and production-grade Next.js applications. Explore my next-level portfolio showcasing cutting-edge AI projects and full-stack expertise.",
-  keywords: [
-    "Aman Soni",
-    "Aman Soni Portfolio",
-    "Aman Soni Developer",
-    "Aman Soni AI Engineer",
-    "Next Level Portfolio",
-    "AI Engineer Portfolio",
-    "Full Stack Developer Portfolio",
-    "Senior AI Engineer",
-    "Full-Stack Architect",
-    "Agentic AI Systems",
-    "RAG Pipeline Developer",
-    "Document Extraction AI",
-    "Vertex AI Developer",
-    "Next.js Developer",
-    "React Developer India",
-    "LangChain Developer",
-    "Machine Learning Engineer",
-    "Portfolio Website",
-  ],
+  title: { default: portfolioTitle, template: "%s | Aman Soni" },
+  description: portfolioDescription,
+  keywords: ["Aman Soni", "Backend engineering", "AI applications", "Python", "TypeScript", "PostgreSQL", "LLM evaluation"],
   authors: [{ name: "Aman Soni", url: SITE_URL }],
   creator: "Aman Soni",
   publisher: "Aman Soni",
@@ -61,16 +42,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
-    siteName: "Aman Soni — Next Level Portfolio",
-    title: "Aman Soni | AI Engineer & Full-Stack Architect Portfolio",
-    description:
-      "Senior AI Engineer & Full-Stack Architect building next-level agentic AI systems, RAG pipelines, and production-grade applications. 4+ years of experience in Vertex AI, LangChain, Next.js, and distributed systems.",
+    siteName: "Aman Soni",
+    title: portfolioTitle,
+    description: portfolioDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aman Soni | AI Engineer & Full-Stack Architect Portfolio",
-    description:
-      "Explore the next-level portfolio of Aman Soni — building agentic AI systems, document intelligence agents, and full-stack applications.",
+    title: portfolioTitle,
+    description: portfolioDescription,
     creator: "@amanshipss",
   },
   robots: {

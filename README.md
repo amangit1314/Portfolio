@@ -9,6 +9,14 @@ flowchart LR
   Site --> Chat[POST /api/chat] --> Copilot[runCopilotChat]
 ```
 
+## Explore the work
+
+- [Pulse booking case study](https://amansoni-dev.vercel.app/blogs/pulse-last-ticket) covers the last-seat race and what happens when ranking goes offline.
+- [Lens](https://github.com/amangit1314/lens) compares model evaluations in CI.
+- [Kramloom](https://amangit1314.github.io/kramloom/) runs Java exercises in the browser.
+
+The [project directory](https://amansoni-dev.vercel.app/projects) combines public CMS entries with bundled projects. DocVision AI and TemplateForge AI link to articles. Their private demo tests use synthetic data.
+
 ## Local development
 
 Use Node.js and npm. Set `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET` in `.env.local` for a development dataset. The API version defaults in `src/sanity/env.ts`. Run `npm ci`, then `npm run dev` and open http://localhost:3000.

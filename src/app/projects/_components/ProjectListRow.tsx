@@ -29,7 +29,7 @@ export function ProjectListRow({
 
   const rowContent = (
     <div
-      className="flex items-start gap-6 py-8 border-b"
+      className="flex items-start gap-3 sm:gap-6 py-8 border-b"
       style={{ borderColor: "var(--hud-border)" }}
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
@@ -43,12 +43,12 @@ export function ProjectListRow({
 
       <div className="flex-1 min-w-0">
         <div
-          className={`text-2xl sm:text-3xl uppercase leading-tight mb-3 ${primaryFont.className}`}
+          className={`[overflow-wrap:anywhere] text-xl sm:text-3xl uppercase leading-tight mb-3 ${primaryFont.className}`}
           style={{ color: "var(--hud-text-primary)" }}
         >
           {title}
         </div>
-        <div className="flex gap-2 mb-2">
+        <div className="flex flex-wrap gap-2 mb-2">
           {tags.slice(0, 2).map((tag, idx) => (
             <div
               key={idx}
@@ -75,7 +75,7 @@ export function ProjectListRow({
           initial={{ opacity: 0 }}
           animate={{ opacity: isHovering ? 1 : 0 }}
           transition={{ duration: 0.2 }}
-          className={`w-28 border ${secondaryFont.className} uppercase flex-shrink-0 overflow-hidden`}
+          className={`hidden lg:block w-28 border ${secondaryFont.className} uppercase flex-shrink-0 overflow-hidden`}
           style={{ borderColor: "var(--hud-border)", color: "var(--hud-text-muted)" }}
         >
           <Marquee repeat={2} className="[--duration:6s] py-1 text-xs">
@@ -85,7 +85,7 @@ export function ProjectListRow({
       )}
 
       {imageUrl && (
-        <div className="hidden sm:block flex-shrink-0">
+        <div className="hidden md:block flex-shrink-0">
           <HudMediaFrame src={imageUrl} alt={title} />
         </div>
       )}

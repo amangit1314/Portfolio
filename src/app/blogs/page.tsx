@@ -40,7 +40,8 @@ const CATEGORIES = [
 ];
 
 const BlogsContent = () => {
-  const [blogs, setBlogs] = useState<Blog[]>([]);
+  const [blogs, setBlogs] = useState<Blog[]>(aiBlogs);
+  const [partial, setPartial] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const [searchQuery, setSearchQuery] = useQueryState("q", parseAsString.withDefault(""));
@@ -52,6 +53,7 @@ const BlogsContent = () => {
         const data = await client.fetch(blogsQuery);
         setBlogs([...aiBlogs, ...data]);
       } catch (error) {
+        setPartial(true);
         console.error("Error fetching blogs:", error);
       } finally {
         setLoading(false);
@@ -102,6 +104,11 @@ const BlogsContent = () => {
         {/* Hero */}
         <HudPageTitle title="WRITING" breadcrumb={["HOME", "WRITING"]} />
 
+        {partial && (
+          <p role="status" className="mb-4 text-theme-text-secondary">
+            The live feed is unavailable. Showing articles included with this site.
+          </p>
+        )}
         {/* Filter bar — search + scrollable pills */}
         <motion.div
           initial={{ opacity: 0, y: 8 }}

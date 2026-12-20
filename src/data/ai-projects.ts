@@ -1,5 +1,4 @@
-// Hardcoded AI/Agentic project data
-// These merge with Sanity CMS projects as featured AI entries
+// Bundled projects complement the live Sanity catalog.
 
 export interface AIProject {
   _id: string;
@@ -38,40 +37,13 @@ export interface AIProject {
 export const aiProjects: AIProject[] = [
   {
     _id: "ai-project-docvision",
-    title: "DocVision AI — Document Extraction Agent with Visual Grounding",
-    description:
-      "An intelligent document extraction agent that uses multimodal LLMs with visual grounding to parse complex documents. The system identifies and extracts structured data from invoices, contracts, and forms by combining OCR with bounding-box-level visual understanding — achieving near-human accuracy on unstructured layouts.",
-    technologies: [
-      "Python",
-      "Vertex AI",
-      "Gemini Pro Vision",
-      "LangChain",
-      "Pydantic",
-      "FastAPI",
-      "Google Cloud",
-      "Docker",
-    ],
-    duration: "3 months",
-    role: "Lead AI Engineer",
-    achievements: [
-      "Achieved 94.7% field-level extraction accuracy on complex multi-page invoices",
-      "Reduced manual document processing time by 85% across 12 document types",
-      "Built visual grounding pipeline that maps extracted fields to exact bounding boxes on page",
-      "Integrated confidence scoring to auto-route low-confidence extractions for human review",
-      "Processed 50K+ documents in production with <2s average latency per page",
-    ],
+    title: "DocVision AI — Invoice review",
+    description: "A private demo that links extracted invoice values to the original page. When an amount appears twice, the reviewer decides which occurrence to use.",
+    technologies: ["Python", "FastAPI", "PyMuPDF", "Pydantic", "Gemini"],
+    link: "/blogs/doc-extraction-agent-visual-grounding",
+    achievements: ["Tested three synthetic invoices offline. Both duplicate amounts triggered review, including a repeat on a different page."],
     isAI: true,
-    image: {
-      asset: {
-        url: "/images/docvision.png",
-      },
-    },
-    metrics: [
-      { label: "Accuracy", value: "94.7%" },
-      { label: "Latency", value: "<2s/page" },
-      { label: "Docs Processed", value: "50K+" },
-      { label: "Time Saved", value: "85%" },
-    ],
+    image: { asset: { url: "/images/docvision.png" } },
     _isHardcoded: true,
     blogSlug: "doc-extraction-agent-visual-grounding",
   },
@@ -118,41 +90,33 @@ export const aiProjects: AIProject[] = [
   },
   {
     _id: "ai-project-templateforge",
-    title: "TemplateForge AI — Intelligent Document Template Generation",
-    description:
-      "An AI-powered document generation system that takes raw backend data and produces perfectly formatted documents from dynamic templates. Uses LLM-driven field mapping to automatically match data fields to template placeholders, supporting complex conditional logic, tables, and multi-format output (PDF, DOCX, HTML).",
-    technologies: [
-      "Python",
-      "Vertex AI",
-      "Jinja2",
-      "WeasyPrint",
-      "FastAPI",
-      "React",
-      "Next.js",
-      "PostgreSQL",
-    ],
-    duration: "2.5 months",
-    role: "Full-Stack AI Engineer",
-    achievements: [
-      "Built dynamic template engine supporting 25+ document types with conditional rendering",
-      "LLM-powered field mapping achieves 97% auto-match accuracy on new data schemas",
-      "Generates production-ready PDFs in under 3 seconds with pixel-perfect formatting",
-      "Integrated approval workflow with version tracking and audit trail",
-      "Saved 40 engineering hours per week by eliminating manual document assembly",
-    ],
+    title: "TemplateForge AI — Document generation",
+    description: "A private demo that maps nested order data to a dispatch template. Reviewers approve a version before exporting HTML, DOCX or PDF.",
+    technologies: ["Python", "FastAPI", "Jinja2", "SQLite", "Gemini"],
+    link: "/blogs/intelligent-template-generation-from-backend-data",
+    achievements: ["An offline test checked 100 synthetic rows across all three formats, including an eight-page PDF."],
     isAI: true,
-    image: {
-      asset: {
-        url: "/images/templateforge.png",
-      },
-    },
-    metrics: [
-      { label: "Templates", value: "25+" },
-      { label: "Auto-Match", value: "97%" },
-      { label: "Gen Time", value: "<3s" },
-      { label: "Hours Saved", value: "40/wk" },
-    ],
+    image: { asset: { url: "/images/templateforge.png" } },
     _isHardcoded: true,
     blogSlug: "intelligent-template-generation-from-backend-data",
+  },
+  {
+    _id: "ai-project-lens",
+    title: "Lens — LLM evaluation",
+    description: "Trace model calls in SQLite and compare evaluation runs. The offline demo introduces a wrong answer and shows how CI catches the regression.",
+    technologies: ["Python", "SQLite", "LLM evaluation", "GitHub Actions"],
+    link: "https://github.com/amangit1314/lens",
+    isAI: true,
+    _isHardcoded: true,
+  },
+  {
+    _id: "project-kramloom",
+    title: "Kramloom — Java practice",
+    description: "Run Java in a browser worker, submit an attempt and compare solutions. Seven exercises have automatic checks and 441 support self-review.",
+    technologies: ["Java", "WebAssembly", "Next.js", "React"],
+    link: "https://amangit1314.github.io/kramloom/",
+    code: "https://github.com/amangit1314/kramloom",
+    isAI: false,
+    _isHardcoded: true,
   },
 ];

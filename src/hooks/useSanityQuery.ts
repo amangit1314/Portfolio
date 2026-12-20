@@ -97,8 +97,7 @@ export const useAiProjectsCount = () =>
     queryKey: [QueryKey.AiProjectsCount],
     queryFn: async () => {
       const sanityAiCount = await client.fetch<number>(aiProjectsCountQuery);
-      // All hardcoded ai-projects.ts entries are AI systems by definition.
-      return sanityAiCount + visibleAiProjects.length;
+      return sanityAiCount + visibleAiProjects.filter((p) => p.isAI).length;
     },
     staleTime: STALE_TIME.SHORT,
   });

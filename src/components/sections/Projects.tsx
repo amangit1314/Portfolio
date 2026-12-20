@@ -49,7 +49,7 @@ const Projects = () => {
           </h2>
           <div className="w-16 h-0.5 theme-gradient-primary mx-auto rounded-none" />
           <p className="max-w-2xl mx-auto text-lg text-theme-text-muted">
-            Crafting digital experiences with modern technologies and creative solutions
+            Two private demos show how I test document extraction and generation with synthetic data.
           </p>
         </div>
 

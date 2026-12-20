@@ -30,10 +30,12 @@ interface Project {
   blogSlug?: string;
 }
 
+const bundled = aiProjects.filter((p) => !p.hidden);
 const MAX_FILTER_CHIPS = 10;
 
 const ProjectsContent = () => {
-  const [projects, setProjects] = useState<Project[]>([]);
+  const [projects, setProjects] = useState<Project[]>(bundled);
+  const [partial, setPartial] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const [searchQuery, setSearchQuery] = useQueryState("q", parseAsString.withDefault(""));
@@ -44,8 +46,9 @@ const ProjectsContent = () => {
     const fetchData = async () => {
       try {
         const projectsData = await client.fetch(projectsQuery);
-        setProjects([...aiProjects.filter((p) => !p.hidden), ...projectsData]);
+        setProjects([...bundled, ...projectsData]);
       } catch (error) {
+        setPartial(true);
         console.error("Error fetching data:", error);
       } finally {
         setLoading(false);
@@ -73,10 +76,11 @@ const ProjectsContent = () => {
   const filterChips = allTechs.slice(0, MAX_FILTER_CHIPS);
 
   const filtered = projects.filter((p) => {
-    const q = searchQuery.toLowerCase();
+    const q = searchQuery.trim().toLowerCase();
     const matchesSearch =
       p.title.toLowerCase().includes(q) ||
-      p.description?.toLowerCase().includes(q);
+      p.description?.toLowerCase().includes(q) ||
+      p.technologies?.some((tech) => tech.toLowerCase().includes(q));
     const matchesCat =
       selectedCategory === "All" || p.technologies?.includes(selectedCategory);
     return matchesSearch && matchesCat;
@@ -115,6 +119,11 @@ const ProjectsContent = () => {
         {/* Hero */}
         <HudPageTitle title="PROJECTS" breadcrumb={["HOME", "PROJECTS"]} />
 
+        {partial && (
+          <p role="status" className="mb-4 text-theme-text-secondary">
+            The live catalog is unavailable. Showing projects included with this site.
+          </p>
+        )}
         {/* Filter bar — search + scrollable pills */}
         <motion.div
           id="projects-search-filters"
@@ -124,20 +133,22 @@ const ProjectsContent = () => {
           className="mb-8 space-y-3"
         >
           {/* Search input */}
-          <div className="relative w-full sm:w-48">
+          <div className="relative w-full sm:w-72">
             <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 pointer-events-none [color:var(--hud-text-muted)]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search projects..."
-              className={`w-full pl-[30px] pr-7 py-2 border text-[11px] focus:outline-none transition-all duration-200 ${inter.className}`}
+              aria-label="Search projects and technologies"
+              placeholder="Project or technology"
+              className={`min-h-11 w-full pl-[30px] pr-11 py-2 border text-sm focus-visible:outline-2 transition-all duration-200 ${inter.className}`}
               style={{ borderColor: "var(--hud-border)", backgroundColor: "var(--hud-bg-elevated)", color: "var(--hud-text-primary)" }}
             />
             {searchQuery && (
               <button
+                aria-label="Clear project search"
                 onClick={() => setSearchQuery("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 transition-colors [color:var(--hud-text-muted)] hover:[color:var(--hud-text-primary)]"
+                className="absolute right-0 top-1/2 -translate-y-1/2 grid size-11 place-items-center transition-colors [color:var(--hud-text-muted)] hover:[color:var(--hud-text-primary)]"
               >
                 <FiX className="w-3 h-3" />
               </button>
@@ -193,7 +204,7 @@ const ProjectsContent = () => {
             </p>
           </motion.div>
         ) : (() => {
-          const featuredProjects = filtered.filter((p) => p.isAI);
+          const featuredProjects = filtered.filter((p) => p.isAI || p._id === "project-kramloom" || p.title.toLowerCase() === "pulse");
           const hasFeatured = featuredProjects.length > 0;
           // Featured tab only makes sense when there's something to feature —
           // fall back to "all" rather than showing an empty tab as default.
@@ -204,7 +215,7 @@ const ProjectsContent = () => {
             <div className="pb-24">
               {/* Tab switcher */}
               {hasFeatured && (
-                <div className="flex gap-2 mb-6">
+                <div className="flex flex-wrap gap-2 mb-6">
                   {(
                     [
                       { key: "featured", label: "Featured", count: featuredProjects.length },
@@ -214,7 +225,7 @@ const ProjectsContent = () => {
                     <button
                       key={t.key}
                       onClick={() => void setActiveTab(t.key)}
-                      className={`flex items-center gap-2 text-xs font-semibold uppercase tracking-widest px-4 py-2 border transition-all duration-200 ${secondaryFont.className}`}
+                      className={`flex items-center gap-2 text-xs font-semibold uppercase tracking-widest min-h-11 px-3 py-2 border transition-all duration-200 ${secondaryFont.className}`}
                       style={
                         tab === t.key
                           ? { borderColor: "var(--theme-primary)", color: "var(--theme-primary)" }

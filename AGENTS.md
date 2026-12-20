@@ -254,14 +254,14 @@ re-survey the whole tree.
 |------|-------------|
 | `src/app/blogs/pulse-last-ticket/page.tsx` | Pulse case study with measured synthetic ranking latency and last-ticket concurrency results. Uses the shared article layout and ai-blogs metadata. |
 | `src/app/page.tsx` | Home — renders Header, HeroSection, AboutSection, Skills, Experience, Projects, Testimonials, Contact, Footer directly. No wrapper `<section>` anywhere — each section owns its own `<section id="...">`. Confirmed clean 2026-08-19. |
-| `src/app/layout.tsx` | Root layout — fonts, metadata (uses `SITE_URL`), `<StructuredData>` (Person JSON-LD), `Providers` (react-query + nuqs + ThemeProvider), `AICopilot`, `MobileBottomNav` |
+| `src/app/layout.tsx` | Root layout — fonts, backend and AI application metadata (uses `SITE_URL`), `<StructuredData>` (Person JSON-LD), `Providers` (react-query + nuqs + ThemeProvider), `AICopilot`, `MobileBottomNav` |
 | `src/app/sitemap.ts` | Merges 3 sources: static app routes, static AI blog slugs (`data/ai-blogs.ts`), live Sanity blog slugs. All three needed — the AI blogs aren't in Sanity, dropping them was a real regression caught and fixed 2026-08-19. |
 | `src/app/robots.ts` | Static rules, `sitemap` field uses `SITE_URL` |
 | `src/app/llms.txt/route.ts` | AI-crawler summary (llmstxt.org convention) — merges Sanity projects/skills with static `data/ai-projects.ts` (same merge requirement as sitemap.ts, same bug class, fixed same day) |
 | `src/components/layout/StructuredData.tsx` | Server component, Person JSON-LD from `profileQuery` |
 | `src/components/layout/Header.tsx` | `pageLinks` (uses `Route` enum) + `sectionLinks`, hamburger sidebar, ThemeSwitcher, Resume download |
 | `src/components/sections/*.tsx` | One file per home-page section (Hero, About, Skills, Experience, Projects, Testimonials, Contact) — each owns its own `<section id>`, uses `useProfile()` from `useSanityQuery.ts` |
-| `src/hooks/useSanityQuery.ts` | Every Sanity read goes through here — `useSkills/useExperiences/useProjects/useBlogs/useProfile/useTestimonials/useComponents/useProjectsCount/useAiProjectsCount`. All use `QueryKey` enum + `STALE_TIME` from `config/query.ts`. Single source of truth — don't hand-roll a `client.fetch()` elsewhere. |
+| `src/hooks/useSanityQuery.ts` | Shared Sanity hooks count non-AI entries only in total projects — `useSkills/useExperiences/useProjects/useBlogs/useProfile/useTestimonials/useComponents/useProjectsCount/useAiProjectsCount`. All use `QueryKey` enum + `STALE_TIME` from `config/query.ts`. Single source of truth — don't hand-roll a `client.fetch()` elsewhere. |
 | `src/lib/gsap.ts` | Client-only `ScrollTrigger` + `useGSAP` registration, one place, mirrors `fonts.ts`/`themes.ts`. |
 | `src/hooks/useScrollReveal.ts` | The one scroll-animation primitive — `fade-up`/`stagger-lines`/`stagger-rows` variants, `data-reveal-item` marks stagger children (direct children only, via `:scope >`), `prefers-reduced-motion` handled once inside it. Used by every section + `ProjectCard`/`SkillCard`/`TestimonialCard` + the 3 list pages. Pass `deps` when the ref sits behind a conditional/loading-gated render (see `AboutSection.tsx`) — otherwise the effect fires once while `ref.current` is still null and never retries. |
 | `src/features/ai-copilot/` | AI Copilot — see "RAG infra" note below, full detail in `docs/DECISIONS.md` |
@@ -270,12 +270,16 @@ re-survey the whole tree.
 | `src/app/playground/page.tsx` | Interactive playground — has its own local status-visualization hex colors (`#10b981` etc.), single-file/local, not a theme-system violation |
 | `src/app/terminal/page.tsx` | Terminal UI — `sanityData` state merges `useProfile()` (context) with its own `projects/experiences/skills` fetch |
 | `src/app/components/` | `/components` showcase page + `[slug]` detail page — separate from `src/components/` (the actual React component folder); this is a portfolio content type (reusable code snippets shown off), sourced from `componentsQuery`/`componentBySlugQuery` |
-| `src/app/blogs/` | `page.tsx` (listing), `[slug]/page.tsx` (Sanity-driven posts), plus 4 static bundled posts under their own slug folders (`doc-extraction-agent-visual-grounding/`, etc.) sourced from `data/ai-blogs.ts`, `_components/BlogArticleLayout.tsx` shared layout |
+| `src/app/projects/page.tsx` | Merges the public bundled catalog and Sanity. Searches technologies and retains bundled rows on CMS failure. |
+| `src/app/{projects,blogs,components}/_components/*ListRow.tsx` | Reserve space for the action marquee only on wide screens. Test hover and narrow titles together. |
+| `src/components/cards/ProjectCard.tsx` | Home cards use project.link for title and image. Private demos point to public articles. |
+| `src/sanity/lib/{client,queries}.ts` | CDN client and GROQ projections for published entries and counts. |
+| `src/app/blogs/` | Bundled articles remain visible on CMS failure.  `page.tsx` (listing), `[slug]/page.tsx` (Sanity-driven posts), plus 4 static bundled posts under their own slug folders (`doc-extraction-agent-visual-grounding/`, etc.) sourced from `data/ai-blogs.ts`, `_components/BlogArticleLayout.tsx` shared layout |
 | `src/app/api/report-bug/route.ts` | 33-line webhook proxy to `N8N_BUG_WEBHOOK_URL` — intentionally not a `src/features/` slice, too small to earn it (checked 2026-08-19) |
 | `src/middleware.ts` | Gates `/dashboard*` + `/api/dashboard*` behind the session cookie; uses `Route.Dashboard` enum |
 | `src/contexts/ThemeContext.tsx` | Theme state + CSS variable injection on `:root` — the only remaining Context (ProfileContext deleted 2026-08-19, react-query replaced it entirely) |
 | `src/stores/uiStore.ts` | Zustand — confirmed genuinely used: `Header.tsx` (mobile menu), `projects/page.tsx` + `useCopilotChat.ts` (AI-Copilot→Projects search handoff) |
-| `src/data/ai-projects.ts` / `ai-blogs.ts` | Static, bundled content — NOT a Sanity fallback, these are permanent hand-authored entries merged alongside Sanity content everywhere they're shown (Projects page, counts, sitemap, llms.txt). A rebuild+redeploy is required to reflect edits. |
+| `src/data/ai-projects.ts` / `ai-blogs.ts` | Bundled content includes Lens and Kramloom alongside the document demos; these are permanent hand-authored entries merged alongside Sanity content everywhere they're shown (Projects page, counts, sitemap, llms.txt). A rebuild+redeploy is required to reflect edits. |
 | `src/config/site.ts` | `SITE_URL` |
 | `src/config/query.ts` | `STALE_TIME`, `GC_TIME`, `REQUEST_TIMEOUT_MS` |
 | `src/types/enums.ts` | `Route`, `QueryKey` — project's only centralized cross-file enums |
