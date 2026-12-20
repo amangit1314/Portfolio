@@ -263,7 +263,7 @@ re-survey the whole tree.
 | `src/components/sections/*.tsx` | One file per home-page section (Hero, About, Skills, Experience, Projects, Testimonials, Contact) — each owns its own `<section id>`, uses `useProfile()` from `useSanityQuery.ts` |
 | `src/hooks/useSanityQuery.ts` | Shared Sanity hooks count non-AI entries only in total projects — `useSkills/useExperiences/useProjects/useBlogs/useProfile/useTestimonials/useComponents/useProjectsCount/useAiProjectsCount`. All use `QueryKey` enum + `STALE_TIME` from `config/query.ts`. Single source of truth — don't hand-roll a `client.fetch()` elsewhere. |
 | `src/lib/gsap.ts` | Client-only `ScrollTrigger` + `useGSAP` registration, one place, mirrors `fonts.ts`/`themes.ts`. |
-| `src/hooks/useScrollReveal.ts` | The one scroll-animation primitive — `fade-up`/`stagger-lines`/`stagger-rows` variants, `data-reveal-item` marks stagger children (direct children only, via `:scope >`), `prefers-reduced-motion` handled once inside it. Used by every section + `ProjectCard`/`SkillCard`/`TestimonialCard` + the 3 list pages. Pass `deps` when the ref sits behind a conditional/loading-gated render (see `AboutSection.tsx`) — otherwise the effect fires once while `ref.current` is still null and never retries. |
+| `src/hooks/useScrollReveal.ts` | Keep tilt rows fully opaque at every scroll position. The one scroll-animation primitive — `fade-up`/`stagger-lines`/`stagger-rows` variants, `data-reveal-item` marks stagger children (direct children only, via `:scope >`), `prefers-reduced-motion` handled once inside it. Used by every section + `ProjectCard`/`SkillCard`/`TestimonialCard` + the 3 list pages. Pass `deps` when the ref sits behind a conditional/loading-gated render (see `AboutSection.tsx`) — otherwise the effect fires once while `ref.current` is still null and never retries. |
 | `src/features/ai-copilot/` | AI Copilot — see "RAG infra" note below, full detail in `docs/DECISIONS.md` |
 | `src/app/api/chat/route.ts` | Thin HTTP wrapper — rate-limits, calls `runCopilotChat()` (chatService.ts), returns JSON |
 | `src/app/dashboard/` | Password-gated analytics dashboard (`page.tsx`, `login/page.tsx`, `layout.tsx`) — gated by `middleware.ts` checking a `dashboard_session` cookie set by `api/dashboard/auth/route.ts`. `api/dashboard/analytics/route.ts` reads Vercel Analytics via `DASHBOARD_VERCEL_TOKEN`. Real domain logic, correctly organized as an App Router route (not `src/features/` — it's a page, not a cross-cutting widget). |
@@ -316,6 +316,8 @@ and the AI Gateway billing dead-end that led to local embeddings:
 ---
 
 ## Session Learnings
+
+- Checking row dimensions alone missed the hover contrast issue. Verify computed parent opacity while hovering at several viewport positions.
 
 - Each section component owns its own `<section id="...">` — page.tsx must not add another wrapper section with the same ID. Confirmed true app-wide, not just Hero/About.
 - Theme system is fully custom CSS variables on `:root` — never import or use next-themes.

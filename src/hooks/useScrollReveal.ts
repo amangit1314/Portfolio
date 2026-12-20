@@ -94,8 +94,8 @@ export function useScrollReveal<T extends HTMLElement>(
               scrollTrigger: { trigger: row, start: "top bottom", end: "bottom top", scrub: 0.5 },
               defaults: { ease: "none" },
             })
-            .fromTo(row, { rotateX: 8, y: 24, opacity: 0.15 }, { rotateX: 0, y: 0, opacity: 1 }, 0)
-            .to(row, { rotateX: -8, y: -12, opacity: 0.35 }, 0.5);
+            .fromTo(row, { rotateX: 8, y: 24, opacity: 1 }, { rotateX: 0, y: 0, opacity: 1 }, 0)
+            .to(row, { rotateX: -8, y: -12 }, 0.5);
         });
         return;
       }
